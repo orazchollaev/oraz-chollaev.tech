@@ -1,0 +1,34 @@
+---
+title: shipeasy
+summary: Zero-dependency, type-safe release automation for npm, pnpm and Go modules. One command bumps the version, writes the changelog, tags, pushes and publishes.
+tags:
+    - TypeScript
+    - Node.js
+    - CLI
+startDate: 2026-12-17
+endDate: 2026-12-22
+url: https://shipeasy.web.app
+repo: https://github.com/orazchollaev/shipeasy
+cover: './images/shipeasy/cover.png'
+---
+
+## Overview
+**shipeasy** is a small, modular alternative to `release-it`. It reads your [Conventional Commits](https://www.conventionalcommits.org), works out the next version and runs the whole release from a single command. It is available on [npm](https://www.npmjs.com/package/shipeasy).
+
+## Features
+- **Automatic versioning:** the bump comes from the commits since the last tag, or you pass `minor`, `major` or an exact version.
+- **Changelog:** every release adds a new section to `CHANGELOG.md`, grouped by commit type.
+- **Dry run:** `--dry-run` prints the full plan and changes nothing.
+- **Monorepos:** releases only the workspace packages that changed, and updates the packages that depend on them.
+- **Go modules:** releases Go modules through git tags, including `go.work` workspaces.
+- **Resume and undo:** continue a failed release from the step that broke, or roll the last one back.
+- **GitHub releases:** optionally publishes a release with the changelog as its notes.
+
+## Quick start
+
+```sh
+pnpm add --save-dev shipeasy
+npx shipeasy init        # writes a config that fits the project
+npx shipeasy --dry-run   # preview the release
+npx shipeasy             # bump, changelog, tag, push, publish
+```
