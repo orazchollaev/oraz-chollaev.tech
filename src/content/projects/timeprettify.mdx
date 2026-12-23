@@ -1,0 +1,33 @@
+---
+title: timeprettify
+summary: A lightweight TypeScript library that turns seconds into readable durations in English, Turkish, Russian and Turkmen, with long, short and narrow styles.
+tags:
+    - TypeScript
+    - i18n
+    - npm package
+startDate: 2026-03-17
+endDate: 2026-05-13
+url: https://www.npmjs.com/package/timeprettify
+repo: https://github.com/orazchollaev/timeprettify
+cover: './images/timeprettify/cover.png'
+---
+
+## Overview
+**timeprettify** is a lightweight duration formatter. Give it a number of seconds and it returns text people can read, in the language and style you choose.
+
+## Features
+- **Four languages:** English, Turkish, Russian and Turkmen, with correct Russian plural forms.
+- **Three styles:** `long`, `short` and `narrow`.
+- **Unit limit:** choose how many units to show, two by default.
+- **Reusable formatters:** `createFormatter()` keeps your preset options.
+
+## Example
+
+```ts
+import { format } from "timeprettify";
+
+format(3661); // "1 hour 1 minute"
+format(3661, { locale: "ru" }); // "1 час 1 минута"
+format(3661, { style: "short" }); // "1h 1min"
+format(3661, { units: 1 }); // "1 hour"
+```
