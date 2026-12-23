@@ -36,7 +36,7 @@ export const ME = {
       description: "Completed Projects",
     },
     {
-      value: 45,
+      value: 80,
       description: "GitHub Stars",
     },
   ],
