@@ -11,7 +11,7 @@ export default defineConfig({
 	integrations: [mdx(), react(), icon(), sitemap()],
 	markdown: {
 		shikiConfig: {
-			theme: 'plastic',
+			theme: 'dark-plus',
 			wrap: true,
 		},
 	},

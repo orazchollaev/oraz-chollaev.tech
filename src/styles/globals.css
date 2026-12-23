@@ -54,6 +54,12 @@ main {
     @apply rounded-2xl;
 }
 
+/* Inline code: no literal backticks around it */
+.prose code::before,
+.prose code::after {
+    content: none;
+}
+
 /* Icon Animations */
 .cv-btn:hover .animate-slide-right {
     animation: slide-right 0.5s cubic-bezier(1, -.43, .68, .57) infinite alternate both !important;
