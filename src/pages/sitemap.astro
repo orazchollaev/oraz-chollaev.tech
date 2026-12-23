@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {getCollection} from 'astro:content';
+import {menu} from '@/data/menu';
+
+const projects = (await getCollection('projects'))
+    .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
+
+const linkClass = "underline decoration-dashed underline-offset-8";
+---
+
+<Layout title="Sitemap | Oraz Chollaev" description="All pages on oraz-chollaev.tech: the home page, the project list and a page for every project." scrollSmooth={false}>
+    <>
+        <h1 class="text-3xl font-bold">Sitemap</h1>
+        <section>
+            <h2 class="text-2xl font-bold mb-4">Pages</h2>
+            <ul class="flex flex-col gap-4">
+                {menu.map((item) => <li><a href={item.href} class={linkClass}>{item.label}</a></li>)}
+            </ul>
+        </section>
+        <section>
+            <h2 class="text-2xl font-bold mb-4">Projects</h2>
+            <ul class="flex flex-col gap-4">
+                {projects.map((project) => (
+                    <li><a href={`/projects/${project.id}/`} class={linkClass}>{project.data.title}</a></li>
+                ))}
+            </ul>
+        </section>
+    </>
+</Layout>
