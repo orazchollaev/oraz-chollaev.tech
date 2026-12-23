@@ -1,0 +1,36 @@
+---
+title: Vue Shortcut Manager
+summary: A zero-config keyboard shortcut manager for Vue 3, with scopes, key sequences, conflict detection and a built-in cheatsheet. No plugin or main.ts setup.
+tags:
+    - Vue
+    - TypeScript
+    - npm package
+startDate: 2026-03-06
+endDate: 2026-05-19
+url: https://vue-shortcut-manager-docs.vercel.app
+repo: https://github.com/orazchollaev/vue-shortcut-manager
+cover: './images/vue-shortcut-manager/cover.png'
+---
+
+## Overview
+**Vue Shortcut Manager** adds keyboard shortcuts to Vue 3 apps through composables. Import it and use it: there is no plugin to install. It is available on [npm](https://www.npmjs.com/package/vue-shortcut-manager) and also works with Nuxt 4.
+
+## Features
+- **Composables:** `useShortcut()` registers one shortcut, `useShortcuts()` registers several at once.
+- **Scopes:** activate a group of shortcuts only while a component is mounted.
+- **Sequences:** combos such as `g h` or `g i`, pressed one key after another.
+- **Focus-aware:** limit a shortcut to a specific focused element.
+- **Cheatsheet:** a built-in modal lists every shortcut, opened with `shift+?`.
+- **Conflict detection:** warns when the same key is registered twice.
+- **Auto cleanup:** shortcuts are removed when the component unmounts.
+
+## Example
+
+```vue
+<script setup lang="ts">
+import { useShortcut } from "vue-shortcut-manager";
+
+useShortcut("ctrl+k", () => openSearch(), { description: "Open search" });
+useShortcut("g h", () => router.push("/"), { description: "Go home" });
+</script>
+```
