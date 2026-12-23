@@ -49,8 +49,40 @@ const imageURL = new URL(imageOg, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{title}</title>
     <meta name="msapplication-TileColor" content="#000000"/>
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E9EBEC"/>
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C151D"/>
+    <meta name="theme-color" content="#0C151D"/>
+    <script is:inline>
+        // Runs before the first paint, so the page never flashes the wrong theme
+        (() => {
+            const system = matchMedia("(prefers-color-scheme: dark)");
+            const saved = () => {
+                try {
+                    return localStorage.getItem("theme");
+                } catch {
+                    return null;
+                }
+            };
+            const apply = () => {
+                const theme = saved();
+                const dark = theme ? theme === "dark" : system.matches;
+                document.documentElement.classList.toggle("dark", dark);
+                document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#0C151D" : "#E9EBEC");
+            };
+
+            apply();
+            system.addEventListener("change", apply);
+            // Page transitions replace the <html> attributes
+            document.addEventListener("astro:after-swap", apply);
+            document.addEventListener("click", (event) => {
+                if (!event.target.closest("[data-theme-toggle]")) return;
+                const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+                try {
+                    localStorage.setItem("theme", next);
+                } catch {}
+                document.documentElement.classList.toggle("dark", next === "dark");
+                document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "dark" ? "#0C151D" : "#E9EBEC");
+            });
+        })();
+    </script>
     <meta name="generator" content={Astro.generator}/>
 
     <meta name="title" content={title}/>
