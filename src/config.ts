@@ -2,7 +2,7 @@ export const SITE = {
   website: "https://www.oraz-chollaev.tech",
   title: "Oraz Chollaev | Frontend & Game Developer",
   description:
-    "Frontend developer and game developer. Projects, experiments and links.",
+    "Oraz Chollaev is a frontend and game developer working with Vue, Nuxt, Astro and TypeScript. Explore football simulators, npm packages and dev tools.",
   tags: [
     "portfolio",
     "frontend developer",
@@ -11,7 +11,7 @@ export const SITE = {
     "Nuxt",
     "Astro",
   ],
-  ogImage: "/avatar.jpg",
+  ogImage: "/og.png",
   logo: "logo",
   logoText: "oraz-chollaev.tech",
   lang: "en",

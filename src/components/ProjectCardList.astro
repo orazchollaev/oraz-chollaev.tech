@@ -16,7 +16,7 @@ interface Props {
 const { title, tags, cover, id } = Astro.props as Props;
 ---
 
-<a href={`/projects/${id}`} class="project-card" aria-label={`View project "${title}"`}>
+<a href={`/projects/${id}/`} class="project-card" aria-label={`View project "${title}"`}>
     <div class="flex flex-col md:flex-row md:items-center gap-6">
         <div class="rounded-xl h-[250px] md:w-[150px] md:h-[150px] flex-none overflow-hidden">
             <Image
@@ -24,6 +24,8 @@ const { title, tags, cover, id } = Astro.props as Props;
                     src={cover}
                     alt={`Cover preview of the project titled "${title}"`}
                     class="object-cover w-full h-full rounded-xl"
+                    widths={[400, 800]}
+                    sizes="(min-width: 768px) 300px, 100vw"
             />
         </div>
         <div class="flex flex-col gap-2 flex-1">
@@ -31,9 +33,9 @@ const { title, tags, cover, id } = Astro.props as Props;
                 {tags.join(', ')}
             </p>
             <div class="flex items-center justify-between mb-2">
-                <h6 class={cn("font-semibold text-xl", "text-n500 dark:text-white")}>
+                <h2 class={cn("font-semibold text-xl", "text-n500 dark:text-white")}>
                     {title}
-                </h6>
+                </h2>
             </div>
         </div>
     </div>

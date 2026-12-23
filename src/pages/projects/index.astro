@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import {getCollection} from 'astro:content';
 import ProjectCardList from '@/components/ProjectCardList.astro';
+import {projectListSchema} from '@/lib/schema';
 
 interface Project {
     id: string;
@@ -16,14 +17,19 @@ interface Project {
 
 const allProjects = (await getCollection('projects'))
     .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
+
+const schema = projectListSchema(allProjects.map((project) => ({
+    name: project.data.title,
+    url: new URL(`/projects/${project.id}/`, Astro.site).href,
+})));
 ---
 
-<Layout title="Projects | Oraz Chollaev" description="Football simulators, tournament tools and developer starters built by Oraz Chollaev." scrollSmooth={false}>
+<Layout title="Projects | Oraz Chollaev" description="Projects by Oraz Chollaev: football simulators, a tournament maker, a Nuxt starter, release automation and open source npm packages for Vue and TypeScript." scrollSmooth={false} schema={schema}>
     <>
         <!--Projects Section-->
         <section class="border-bottom">
             <div class="mb-4">
-                <h2 class="text-3xl font-bold mb-8">All My Projects</h2>
+                <h1 class="text-3xl font-bold mb-8">All My Projects</h1>
             </div>
         </section>
         <!--Projects List-->

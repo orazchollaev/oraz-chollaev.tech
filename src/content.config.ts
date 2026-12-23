@@ -16,7 +16,6 @@ const projects = defineCollection({
         repo: z.string().optional(),
         cover: image(),
         tags: z.array(z.string()),
-        ogImage: z.string()
     }),
 });
 

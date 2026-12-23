@@ -6,9 +6,10 @@ import TabsButtons from "../components/TabsButtons.tsx";
 import ProjectsCC from '@/components/ProjectsCC.astro';
 import AboutMeCC from "../components/AboutMeCC.astro";
 import ProfileFacts from "../components/ProfileFacts.astro";
+import {homeSchema} from "@/lib/schema";
 ---
 
-<Layout title="Oraz Chollaev | Frontend & Game Developer" description="Frontend developer and game developer. Projects, experiments and links." scrollSmooth={false}>
+<Layout scrollSmooth={false} schema={homeSchema()}>
     <>
         <ProfileInfo/>
         <ProfileFacts/>

@@ -15,7 +15,12 @@ interface Props {
     tags?: string[];
     author?: string;
     imageOg?: string;
+    imageAlt?: string;
+    imageWidth?: number;
+    imageHeight?: number;
     canonicalURL?: string;
+    noindex?: boolean;
+    schema?: object;
 }
 
 const {
@@ -26,42 +31,60 @@ const {
     scrollSmooth,
     canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
     imageOg = SITE.ogImage,
+    imageAlt = SITE.title,
+    imageWidth = 1200,
+    imageHeight = 630,
+    noindex = false,
+    schema,
 } = Astro.props;
+
+// Social networks only accept absolute image URLs
+const imageURL = new URL(imageOg, Astro.site).href;
 ---
 
 <!doctype html>
 <html lang={SITE.lang ?? "en"} class={cn({"scroll-smooth": scrollSmooth})}>
 <head>
-    <meta name="msapplication-TileColor" content="#000000"/>
-    <meta name="viewport" content="width=device-width"/>
     <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title>
+    <meta name="msapplication-TileColor" content="#000000"/>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#E9EBEC"/>
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C151D"/>
     <meta name="generator" content={Astro.generator}/>
 
     <meta name="title" content={title}/>
     <meta name="description" content={description}/>
     <meta name="keywords" content={tags.join(', ')}/>
     <meta name="author" content={author}/>
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}/>
     <meta name="google-site-verification" content={SITE.googleSiteVerification}/>
     <link rel="sitemap" href="/sitemap-index.xml"/>
     <link rel="icon" href={SITE.favicon} sizes="any"/>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"/>
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
-    <link rel="canonical" href={canonicalURL}/>
+    {!noindex && <link rel="canonical" href={canonicalURL}/>}
 
     <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content={SITE.author}/>
+    <meta property="og:locale" content="en_US"/>
     <meta property="og:title" content={title}/>
     <meta property="og:description" content={description}/>
     <meta property="og:url" content={canonicalURL}/>
-    <meta property="og:image" content={imageOg}/>
+    <meta property="og:image" content={imageURL}/>
+    <meta property="og:image:width" content={String(imageWidth)}/>
+    <meta property="og:image:height" content={String(imageHeight)}/>
+    <meta property="og:image:alt" content={imageAlt}/>
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image"/>
-    <meta property="twitter:url" content={canonicalURL}/>
-    <meta property="twitter:title" content={title}/>
-    <meta property="twitter:description" content={description}/>
-    <meta property="twitter:image" content={imageOg}/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content={title}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={imageURL}/>
+    <meta name="twitter:image:alt" content={imageAlt}/>
 
-    <title>{title}</title>
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}/>}
     <ClientRouter/>
 </head>
 <body class="bg-light-theme dark:bg-dark-theme antialiased text-n700 dark:text-light-theme w-full h-screen flex flex-col">

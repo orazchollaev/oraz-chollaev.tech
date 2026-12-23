@@ -1,10 +1,12 @@
 
 ---
 import { getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import BackBtn from "@/components/BackBtn.astro";
 import BackToTop from "../../components/BackToTop.astro";
+import { ME } from "@/config";
+import { projectSchema } from "@/lib/schema";
 
 export async function getStaticPaths() {
     const posts = await getCollection('projects');
@@ -15,12 +17,35 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, summary, tags, cover, ogImage, url, repo } = post.data;
+const { title, summary, tags, cover, url, repo } = post.data;
 
 const { Content } = await render(post);
 
+// Share image: JPEG, because some social networks do not read WebP
+const shareImage = await getImage({ src: cover, format: "jpg" });
+
+const schema = projectSchema({
+    name: title,
+    description: summary,
+    url: new URL(`/projects/${post.id}/`, Astro.site).href,
+    image: new URL(shareImage.src, Astro.site).href,
+    liveUrl: url,
+    repo,
+    tags,
+});
+
 ---
-<Layout title={title} description={summary} imageOg={ogImage} scrollSmooth={true}>
+<Layout
+    title={`${title} | ${ME.name}`}
+    description={summary}
+    tags={tags}
+    imageOg={shareImage.src}
+    imageAlt={`${title} cover`}
+    imageWidth={cover.width}
+    imageHeight={cover.height}
+    schema={schema}
+    scrollSmooth={true}
+>
     <>
         <div class="flex justify-center mt-10">
             <BackBtn/>
@@ -31,7 +56,7 @@ const { Content } = await render(post);
                 {tags.join(', ')}
             </p>
         </div>
-        <Image transition:name={`${post.id}-image`} class="rounded-2xl" src={cover} alt="Main project image"/>
+        <Image transition:name={`${post.id}-image`} class="rounded-2xl" src={cover} alt={`${title} cover`} widths={[640, cover.width]} sizes="(min-width: 1280px) 556px, 100vw" loading="eager" fetchpriority="high"/>
         <p>
             {summary}
         </p>

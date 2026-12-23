@@ -10,7 +10,8 @@ const TabsButtons = (props:any) => {
             <TabsContent value="portfolio">
                 {props.portfolio}
             </TabsContent>
-            <TabsContent value="about">
+            {/* forceMount keeps the About text in the static HTML for search engines */}
+            <TabsContent value="about" forceMount className="data-[state=inactive]:hidden">
                 {props.about}
             </TabsContent>
         </Tabs>
