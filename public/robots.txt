@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oraz-chollaev.tech/sitemap-index.xml
+Sitemap: https://www.oraz-chollaev.tech/sitemap-index.xml

@@ -1,5 +1,5 @@
 export const SITE = {
-  website: "https://oraz-chollaev.tech",
+  website: "https://www.oraz-chollaev.tech",
   title: "Oraz Chollaev | Frontend & Game Developer",
   description:
     "Frontend developer and game developer. Projects, experiments and links.",
@@ -18,7 +18,7 @@ export const SITE = {
   favicon: "/favicon.ico",
   repository: "https://github.com/orazchollaev/oraz.dev",
   author: "Oraz Chollaev",
-  profile: "https://oraz-chollaev.tech/",
+  profile: "https://www.oraz-chollaev.tech/",
   googleSiteVerification: "QBMjjEWYYPrsNaMGgI6rEI0LijjxMfZquhQTtvBsJOI",
 };
 

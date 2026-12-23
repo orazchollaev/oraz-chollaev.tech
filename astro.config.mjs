@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://oraz-chollaev.tech',
+	site: 'https://www.oraz-chollaev.tech',
 	integrations: [mdx(), react(), icon(), sitemap()],
 	markdown: {
 		shikiConfig: {
