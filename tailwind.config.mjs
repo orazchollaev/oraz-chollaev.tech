@@ -12,6 +12,9 @@ export default {
 			padding: '2rem',
 		},
     	extend: {
+			fontFamily: {
+				display: ['var(--font-display)'],
+			},
     		borderRadius: {
     			lg: 'var(--radius)',
     			md: 'calc(var(--radius) - 2px)',

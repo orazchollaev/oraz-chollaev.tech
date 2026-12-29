@@ -16,7 +16,7 @@ interface Project {
 }
 
 const allProjects = (await getCollection('projects'))
-    .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());
+    .sort((a, b) => Number(a.data.minor) - Number(b.data.minor) || b.data.startDate.getTime() - a.data.startDate.getTime());
 
 const schema = projectListSchema(allProjects.map((project) => ({
     name: project.data.title,
@@ -29,7 +29,7 @@ const schema = projectListSchema(allProjects.map((project) => ({
         <!--Projects Section-->
         <section class="border-bottom">
             <div class="mb-4">
-                <h1 class="text-3xl font-bold mb-8">All My Projects</h1>
+                <h1 class="text-5xl mb-8">All My Projects</h1>
             </div>
         </section>
         <!--Projects List-->
@@ -39,6 +39,7 @@ const schema = projectListSchema(allProjects.map((project) => ({
                         <ProjectCardList
                                 id={project.id}
                                 title={project.data.title}
+                                summary={project.data.summary}
                                 tags={project.data.tags}
                                 cover={project.data.cover}
                         />

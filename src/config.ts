@@ -25,7 +25,7 @@ export const SITE = {
 export const ME = {
   name: "Oraz Chollaev",
   profession: "Frontend & Game Developer",
-  profileImage: "avatar.jpg",
+  profileImage: "logo.png",
   profileFacts: [
     {
       value: 3,
@@ -33,7 +33,7 @@ export const ME = {
     },
     {
       value: 10,
-      description: "Completed Projects",
+      description: "Projects, Incl. Private",
     },
     {
       value: 80,
@@ -44,6 +44,12 @@ export const ME = {
     email: "orazchollaev@gmail.com",
     telegram: "https://t.me/orazch",
   },
+  // Shown on the home page in this order; the first one gets the large card
+  featuredProjects: [
+    "invictus-tournament-maker",
+    "shipeasy",
+    "subito",
+  ],
   aboutMe: [
     "I'm an 18-year-old frontend developer who also makes games. I've been building for the web and mobile for over three years, mostly with Vue, Nuxt, Astro and TypeScript.",
     "Most days you'll find me somewhere between clean interfaces, a new idea, and one more small improvement.",

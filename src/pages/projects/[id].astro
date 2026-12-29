@@ -2,7 +2,9 @@
 ---
 import { getCollection, render } from "astro:content";
 import { getImage, Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 import Layout from "../../layouts/Layout.astro";
+import { buttonVariants } from "@/components/ui/button";
 import BackBtn from "@/components/BackBtn.astro";
 import BackToTop from "../../components/BackToTop.astro";
 import { ME } from "@/config";
@@ -47,12 +49,10 @@ const schema = projectSchema({
     scrollSmooth={true}
 >
     <>
-        <div class="flex justify-center mt-10">
-            <BackBtn/>
-        </div>
-        <div class="flex flex-col gap-6 justify-center items-center">
-            <h1 class="text-3xl font-bold text-center">{title}</h1>
-            <p class="text-sm text-n500 dark:text-primary-light ">
+        <BackBtn/>
+        <div class="flex flex-col gap-2">
+            <h1 class="text-5xl">{title}</h1>
+            <p class="text-sm text-n500 dark:text-n200 ">
                 {tags.join(', ')}
             </p>
         </div>
@@ -60,13 +60,13 @@ const schema = projectSchema({
         <p>
             {summary}
         </p>
-        <div class="flex gap-6">
-            <a href={url} target="_blank" rel="noopener noreferrer">
-                Visit the project ↗
+        <div class="flex flex-wrap gap-2">
+            <a href={url} class={buttonVariants({ variant: "primary", size: "lg" })} target="_blank" rel="noopener noreferrer">
+                Visit the project <Icon name="ri:arrow-right-up-line"/>
             </a>
             {repo && (
-                <a href={repo} target="_blank" rel="noopener noreferrer">
-                    Source code ↗
+                <a href={repo} class={buttonVariants({ variant: "outline", size: "lg" })} target="_blank" rel="noopener noreferrer">
+                    Source code <Icon name="ri:arrow-right-up-line"/>
                 </a>
             )}
         </div>
@@ -80,7 +80,7 @@ const schema = projectSchema({
 
 <style is:global>
     h2 {
-        @apply text-2xl font-bold my-4;
+        @apply text-2xl my-4;
     }
 </style>
 

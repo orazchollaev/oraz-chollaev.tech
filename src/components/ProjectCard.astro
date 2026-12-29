@@ -2,29 +2,24 @@
 // astro imports
 import {Image} from "astro:assets";
 
-const { title, tags, cover, id } = Astro.props;
+const { title, summary, tags, cover, id, lead = false } = Astro.props;
 ---
-<a href={`/projects/${id}/`}>
-    <div class="relative flex flex-col text-gray-700 bg-clip-border rounded-xl w-full">
-        <div class="relative overflow-hidden rounded-xl h-52">
-            <Image
-                    transition:name={ `${id}-image` }
-                    src={cover}
-                    alt={"cover preview of " + title}
-                    class={"object-cover w-full h-full rounded-xl"}
-                    widths={[400, 800]}
-                    sizes="(min-width: 1280px) 270px, 100vw"
-            />
-        </div>
-        <div class="py-4 flex flex-col gap-2">
-            <p class="text-sm  text-n500 dark:text-light-theme ">
-                {tags.join(', ')}
-            </p>
-            <div class="flex items-center justify-between mb-2">
-                <h3 class="font-semibold text-xl text-n500 dark:text-white ">
-                    {title}
-                </h3>
-            </div>
-        </div>
+<a href={`/projects/${id}/`} class:list={["flex flex-col gap-4", { "md:col-span-2": lead }]}>
+    <Image
+            transition:name={ `${id}-image` }
+            src={cover}
+            alt={"cover preview of " + title}
+            class:list={["object-cover w-full rounded-xl", lead ? "aspect-[2/1]" : "aspect-[16/10]"]}
+            widths={[400, 800, cover.width]}
+            sizes={lead ? "(min-width: 1280px) 556px, 100vw" : "(min-width: 1280px) 270px, 100vw"}
+    />
+    <div class="flex flex-col gap-2">
+        <h3 class:list={["text-n900 dark:text-white leading-tight", lead ? "text-4xl" : "text-2xl"]}>
+            {title}
+        </h3>
+        <p class="text-n700 dark:text-n200">{summary}</p>
+        <p class="text-sm text-n500 dark:text-n200">
+            {tags.join(', ')}
+        </p>
     </div>
 </a>

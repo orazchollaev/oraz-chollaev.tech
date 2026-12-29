@@ -1,5 +1,6 @@
 ---
 import {ClientRouter} from 'astro:transitions';
+import {Font} from 'astro:assets';
 import {cn} from "../lib/utils";
 import '@/styles/globals.css'
 
@@ -117,6 +118,7 @@ const imageURL = new URL(imageOg, Astro.site).href;
     <meta name="twitter:image:alt" content={imageAlt}/>
 
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}/>}
+    <Font cssVariable="--font-display" preload/>
     <ClientRouter/>
 </head>
 <body class="bg-light-theme dark:bg-dark-theme antialiased text-n700 dark:text-light-theme w-full h-screen flex flex-col">

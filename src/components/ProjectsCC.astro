@@ -1,44 +1,36 @@
 ---
 // astro imports
-import {getCollection} from "astro:content";
+import {getEntry} from "astro:content";
 
 // components imports
 import ProjectCard from "./ProjectCard.astro";
 import {buttonVariants} from "./ui/button";
 
-// library imports
-import {cn} from "../lib/utils";
+// config import
+import {ME} from "@/config";
 
-const allProjects = (await getCollection('projects'))
-    .sort((a, b) => b.data.startDate.getTime() - a.data.startDate.getTime());;
+const projects = await Promise.all(ME.featuredProjects.map(async (id) => {
+    const project = await getEntry('projects', id);
+    if (!project) throw new Error(`Featured project "${id}" does not exist in src/content/projects`);
+    return project;
+}));
 ---
 
-<!--Grid section to show the projects in to columns -->
-<>
-    <section class="mt-10 w-full">
-        <div class="mb-4">
-            <h2 class="text-3xl font-bold mb-4">Projects</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {
-                allProjects.map((project) => (
-                        <ProjectCard
-                                id={project.id}
-                                title={project.data.title}
-                                summary={project.data.summary}
-                                tags={project.data.tags}
-                                cover={project.data.cover}
-                        />
-                ))
-            }
-        </div>
-    </section>
-    <div class="flex justify-center mt-10">
-        <a href="/projects/" class={cn(buttonVariants({ variant: "default" }), "text-n700 dark:text-n700 bg-primary-light dark:bg-primary-dark hover:bg-primary-hover-light dark:hover:bg-primary-hover-dark")}>
-            See All Projects
-        </a>
+<section class="mt-10 w-full">
+    <h2 class="text-4xl mb-6">Selected projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-10">
+        {projects.map((project, index) => (
+            <ProjectCard
+                    id={project.id}
+                    title={project.data.title}
+                    summary={project.data.summary}
+                    tags={project.data.tags}
+                    cover={project.data.cover}
+                    lead={index === 0}
+            />
+        ))}
     </div>
-</>
-
-
-
+</section>
+<a href="/projects/" class={buttonVariants({ variant: "outline", size: "lg" })}>
+    See all projects
+</a>
