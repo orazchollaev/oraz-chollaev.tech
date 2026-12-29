@@ -16,6 +16,8 @@ const projects = defineCollection({
         repo: z.string().optional(),
         cover: image(),
         tags: z.array(z.string()),
+        // Minor projects are listed last, whatever their date
+        minor: z.boolean().default(false),
     }),
 });
 
