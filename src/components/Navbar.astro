@@ -18,7 +18,7 @@ const pathname = Astro.url.pathname;
     <div class="container flex items-center justify-between h-16">
         <nav aria-label="Main" class="flex items-center gap-6 font-display font-semibold text-2xl">
             <a href="/" aria-label="Oraz Chollaev, home">
-                <Image src={logo} alt="" width={80} height={80} loading="eager" class="w-10 h-10 rounded-lg"/>
+                <Image src={logo} alt="" width={80} height={80} loading="eager" class="w-10 h-10"/>
             </a>
             {menu.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

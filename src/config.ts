@@ -25,7 +25,7 @@ export const SITE = {
 export const ME = {
   name: "Oraz Chollaev",
   profession: "Frontend & Game Developer",
-  profileImage: "logo.png",
+  profileImage: "profile.png",
   profileFacts: [
     {
       value: 3,
