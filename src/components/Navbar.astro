@@ -4,6 +4,7 @@ import {Image} from "astro:assets";
 
 // components imports
 import {Icon} from "astro-icon/components";
+import ProfileImage from "./ProfileImage.astro";
 
 // assets imports
 import logo from "../assets/logo.png";
@@ -12,20 +13,24 @@ import logo from "../assets/logo.png";
 import {menu} from "../data/menu";
 
 const pathname = Astro.url.pathname;
+const isHome = pathname === "/";
 ---
 
-<header class="fixed top-0 inset-x-0 z-20 bg-light-theme dark:bg-dark-theme">
+{/* --dock: 0 = the picture is in the home page hero, 1 = it is in the header */}
+<header class="fixed top-0 inset-x-0 z-20 bg-light-theme dark:bg-dark-theme" style={isHome ? "--dock: 0" : undefined}>
     <div class="container flex items-center justify-between h-16">
         <nav aria-label="Main" class="flex items-center gap-6 font-display font-semibold text-2xl">
-            <a href="/" aria-label="Oraz Chollaev, home">
+            <a href="/" aria-label="Oraz Chollaev, home" data-dock-logo={isHome}
+               class:list={["shrink-0", isHome && "invisible relative z-10 origin-top-left overflow-hidden rounded-[calc(50%-var(--dock)*30%)]"]}>
                 <Image src={logo} alt="" width={80} height={80} loading="eager" class="w-10 h-10"/>
+                {isHome && <ProfileImage class="absolute inset-0 w-10 md:w-10 opacity-[calc(1-var(--dock))]"/>}
             </a>
             {menu.map((item) => {
                 const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
                 return (
                     <a
                             href={item.href}
-                            class:list={["underline-offset-8 decoration-4", active ? "underline decoration-primary-light dark:decoration-primary-dark" : "text-n500 dark:text-n200 hover:underline"]}
+                            class:list={["underline-offset-8 decoration-4", isHome && "translate-x-[calc((var(--dock)-1)*4rem)]", active ? "underline decoration-primary-light dark:decoration-primary-dark" : "text-n500 dark:text-n200 hover:underline"]}
                             aria-current={pathname === item.href ? "page" : undefined}>{item.label}</a>
                 );
             })}
@@ -37,3 +42,56 @@ const pathname = Astro.url.pathname;
         </button>
     </div>
 </header>
+
+<script>
+    // Home page: the hero picture flies into the header when it starts to slide under it, and back again
+    const DURATION = 400;
+    let page: AbortController | undefined;
+
+    document.addEventListener("astro:page-load", () => {
+        page?.abort();
+        const logo = document.querySelector<HTMLElement>("[data-dock-logo]");
+        const avatar = document.querySelector<HTMLElement>("[data-hero-avatar]");
+        const header = logo?.closest("header");
+        if (!logo || !avatar || !header) return;
+
+        const target = () => avatar.getBoundingClientRect().top < header.offsetHeight ? 1 : 0;
+
+        const draw = (progress: number) => {
+            const dock = progress * progress * (3 - 2 * progress);
+            logo.style.transform = "none";
+            const to = logo.getBoundingClientRect();
+            // Measured on every frame, because the page can keep scrolling during the flight
+            const from = avatar.getBoundingClientRect();
+            const mix = (start: number, end: number) => start + (end - start) * dock;
+
+            logo.style.transform = `translate(${mix(from.left - to.left, 0)}px, ${mix(from.top - to.top, 0)}px) scale(${mix(from.width / to.width, 1)})`;
+            logo.style.visibility = progress ? "visible" : "hidden";
+            avatar.style.visibility = progress ? "hidden" : "visible";
+            avatar.parentElement!.style.opacity = String(1 - dock);
+            header.style.setProperty("--dock", String(dock));
+        };
+
+        // No flight when the page opens already scrolled
+        let progress = target();
+        let last = 0;
+        draw(progress);
+
+        const step = (now: number) => {
+            const goal = target();
+            const change = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : (now - last) / DURATION;
+            last = now;
+            progress = goal ? Math.min(1, progress + change) : Math.max(0, progress - change);
+            draw(progress);
+            if (progress === goal) last = 0;
+            else requestAnimationFrame(step);
+        };
+
+        page = new AbortController();
+        addEventListener("scroll", () => {
+            if (last || progress === target()) return;
+            last = performance.now();
+            requestAnimationFrame(step);
+        }, {passive: true, signal: page.signal});
+    });
+</script>

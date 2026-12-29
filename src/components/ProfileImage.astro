@@ -5,6 +5,9 @@ import {Image} from 'astro:assets';
 
 // config import
 import {ME} from '@/config';
+import {cn} from '@/lib/utils';
+
+const {class: className, ...attrs} = Astro.props;
 
 // Dynamically import image
 
@@ -22,8 +25,9 @@ if (!images[imagePath]) throw new Error(`"${imagePath}" does not exist in glob: 
 ---
 
 <Image
-        class="rounded-full w-[130px] md:w-[140px] aspect-square object-cover"
+        class={cn("rounded-full w-[130px] md:w-[140px] aspect-square object-cover", className)}
         src={images[imagePath]()}
         alt={`${ME.name} avatar`}
         loading="eager"
+        {...attrs}
 />
