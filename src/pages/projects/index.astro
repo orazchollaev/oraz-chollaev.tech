@@ -18,6 +18,15 @@ interface Project {
 const allProjects = (await getCollection('projects'))
     .sort((a, b) => Number(a.data.minor) - Number(b.data.minor) || b.data.startDate.getTime() - a.data.startDate.getTime());
 
+// Websites I built: links only, no cover and no page of their own
+const websites = [
+    { name: 'TOR', url: 'https://tor.global/', about: 'Investment and railcar leasing, Turkmenistan' },
+    { name: 'Sada Zehin', url: 'https://sadazehin.com.tm/', about: 'IT group, Turkmenistan' },
+    { name: 'Emel', url: 'https://emeltm.com/', about: 'Construction, Turkmenistan' },
+    { name: 'Magro Fertilizer', url: 'https://magrofertilizer.com.tr/', about: 'Fertilizers and minerals, Turkey' },
+    { name: 'Hazar Logistics', url: 'https://hazarlogistics.ge/', about: 'Freight and logistics, Georgia' },
+];
+
 const schema = projectListSchema(allProjects.map((project) => ({
     name: project.data.title,
     url: new URL(`/projects/${project.id}/`, Astro.site).href,
@@ -47,6 +56,18 @@ const schema = projectListSchema(allProjects.map((project) => ({
             ) : (
                     <p>No projects found.</p>
             )}
+        </section>
+        <!--Websites I built-->
+        <section class="mt-8">
+            <h2 class="text-2xl mb-4">Websites I built</h2>
+            <ul class="flex flex-col gap-3">
+                {websites.map((site) => (
+                    <li class="flex flex-col sm:flex-row sm:justify-between sm:gap-4">
+                        <a href={site.url} class="text-n900 dark:text-white underline underline-offset-4" target="_blank" rel="noopener noreferrer">{site.name}</a>
+                        <span class="text-sm text-n500 dark:text-n200">{site.about}</span>
+                    </li>
+                ))}
+            </ul>
         </section>
     </>
 </Layout>
