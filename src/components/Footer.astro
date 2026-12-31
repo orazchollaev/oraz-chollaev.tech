@@ -1,6 +1,27 @@
 ---
-
+import bearSanta from "../assets/bear-santa.svg";
 ---
 <footer class="container py-4 text-center">
-  <p>Made with ❤️ by <a href="https://github.com/orazchollaev" target="_blank" rel="noopener noreferrer">Oraz</a>. <a href="/sitemap/">Sitemap</a></p>
+  <p>Made with <button type="button" popovertarget="time-capsule" aria-label="love, and a note from 31 December 2026">❤️</button> by <a href="https://github.com/orazchollaev" target="_blank" rel="noopener noreferrer">Oraz</a>. <a href="/sitemap/">Sitemap</a></p>
+
+  {/* Easter egg: a note to my future self, left on the last day of 2026 */}
+  <div id="time-capsule" lang="tr" popover role="dialog" aria-labelledby="time-capsule-title"
+       class="m-auto max-w-[min(24rem,calc(100vw-2rem))] rounded-2xl p-8 bg-light-theme dark:bg-n700 text-n700 dark:text-light-theme backdrop:bg-dark-theme/70">
+    <img src={bearSanta.src} alt="Yılbaşı şapkalı ayı" width="128" height="128" loading="lazy" class="mx-auto mb-4"/>
+    <h2 id="time-capsule-title" class="text-3xl">31.12.2026</h2>
+    <p class="mb-4 text-primary-hover-light dark:text-primary-dark" data-capsule-age></p>
+    <p>18 yaşındaydın, askerdeki 36. günündü. Bu site 30 commit’likti. Bugün sarı gitti, renkleri ayı seçti, koyu tema da butonundan fırlamayı öğrendi.</p>
+    <p class="mt-4">Bak nerelere geldin. Vay be.</p>
+  </div>
 </footer>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(2026, 11, 31).getTime()) / 86_400_000);
+    document.querySelector("[data-capsule-age]")!.textContent = new Intl.RelativeTimeFormat("tr", {numeric: "auto"}).format(-days, "day");
+
+    // A hint for the day the note was written
+    const today = new Date();
+    if (today.getMonth() === 11 && today.getDate() === 31) document.querySelector("[popovertarget=time-capsule]")!.textContent = "🎁";
+  });
+</script>
