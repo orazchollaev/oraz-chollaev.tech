@@ -23,13 +23,13 @@ export default {
 			colors: {
 				// Light mode colors
 				'light-theme': '#E9EBEC',
-				'primary-light': '#FBD144',
-				'primary-hover-light': '#FFE071',
+				'primary-light': '#3F7D78',
+				'primary-hover-light': '#2B625D',
 
 				// Dark mode colors
 				'dark-theme': '#0C151D',
-				'primary-dark': '#FFE071',
-				'primary-hover-dark': '#FBD144',
+				'primary-dark': '#BBD8AE',
+				'primary-hover-dark': '#6FA588',
 
 				// Neutrals
 				'n200': '#d7d9da',
