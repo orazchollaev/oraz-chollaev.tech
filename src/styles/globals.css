@@ -5,10 +5,13 @@
     :root {
         --radius: 0.5rem;
         color-scheme: light;
+        scrollbar-width: thin;
+        scrollbar-color: theme('colors.primary-light') transparent;
     }
 
     .dark {
         color-scheme: dark;
+        scrollbar-color: theme('colors.primary-dark') transparent;
     }
 
     h1, h2, h3 {
@@ -67,6 +70,23 @@ main {
 .prose code::before,
 .prose code::after {
     content: none;
+}
+
+/* Theme switch: the circle itself is animated in Layout.astro */
+.theme-switch::view-transition-old(root),
+.theme-switch::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* To light: the old dark page shrinks on top of the new one */
+.theme-switch:not(.dark)::view-transition-old(root) {
+    z-index: 1;
+}
+
+/* Project covers have their own transition names, which would keep them out of the circle */
+.theme-switch body * {
+    view-transition-name: none !important;
 }
 
 /* Icon Animations */
